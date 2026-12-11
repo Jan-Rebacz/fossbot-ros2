@@ -1,0 +1,35 @@
+services:
+  drivers:
+    build:
+      context: .
+      dockerfile: Dockerfile.drivers
+    container_name: drivers_container
+    network_mode: host
+    ipc: host
+    privileged: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /dev:/dev:rw
+      - ~/FOSSBotEduSim:/fossbot_sim:rw
+      - ./run_drivers.sh:/run_drivers.sh:ro
+    command: /bin/bash /run_drivers.sh
+
+  custom_nodes:
+    build:
+      context: .
+      dockerfile: Dockerfile.custom
+    container_name: custom_nodes_container
+    network_mode: host
+    ipc: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    depends_on:
+      - drivers
