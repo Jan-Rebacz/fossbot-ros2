@@ -34,7 +34,7 @@ class DashboardNode(Node):
         cv2.resizeWindow(self.window_name, 640, 400)
 
         self.timer = self.create_timer(0.1, self.update_dashboard)
-        self.get_logger().info('Ultraszybki Dashboard OpenCV uruchomiony!')
+        self.get_logger().info('Dashboard OpenCV uruchomiony!')
 
     def cmd_vel_callback(self, msg):
         self.current_vel = msg.linear.x
